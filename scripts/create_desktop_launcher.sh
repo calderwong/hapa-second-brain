@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="/Users/calderwong/Documents/Codex/2026-05-25/can-you-grab-my-1-amazon/hapa_second_brain"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="${HAPA_SECOND_BRAIN_ROOT:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 SOURCE="$ROOT/launch_hapa_second_brain_desktop.command"
-TARGET="$HOME/Desktop/Launch Hapa Second Brain.command"
+TARGET="${HAPA_SECOND_BRAIN_DESKTOP_LAUNCHER:-$HOME/Desktop/Launch Hapa Second Brain.command}"
 
 install -m 755 "$SOURCE" "$TARGET"
 echo "Created launcher: $TARGET"

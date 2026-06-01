@@ -1,7 +1,8 @@
 #!/bin/zsh
 set -euo pipefail
 
-APP_DIR="/Users/calderwong/Documents/Codex/2026-05-25/can-you-grab-my-1-amazon/hapa_second_brain"
+SCRIPT_DIR="${0:A:h}"
+APP_DIR="${HAPA_SECOND_BRAIN_ROOT:-$SCRIPT_DIR}"
 LOG_DIR="$HOME/.hapa-second-brain/logs"
 mkdir -p "$LOG_DIR"
 LOG_FILE="$LOG_DIR/desktop-launcher.log"

@@ -53,6 +53,24 @@ def second_brain_db_path():
 
 
 DB_PATH = second_brain_db_path()
+
+def user_home_path(*parts):
+    return Path.home().joinpath(*parts)
+
+
+def hapa_system_path(*parts):
+    root = env_path("HAPA_SYSTEM_ROOT") or user_home_path("Documents", "Hapa", "hapa-system")
+    return root.joinpath(*parts)
+
+
+def hapa_vault_path(*parts):
+    root = env_path("HAPA_VAULT_ROOT") or user_home_path("Documents", "Hapa", "hapa-vault")
+    return root.joinpath(*parts)
+
+
+def hapa_desktop_path(*parts):
+    root = env_path("HAPA_DESKTOP_ROOT") or user_home_path("Desktop")
+    return root.joinpath(*parts)
 PUBLIC = ROOT / "public"
 WIKI_DIR = env_path("HAPA_SECOND_BRAIN_ARTICLE_ROOT") or ROOT / "wiki_articles"
 
@@ -61,17 +79,17 @@ APP_SLUG = "hapa_second_brain"
 APP_NAME = "Hapa Second Brain"
 APP_VERSION = "0.2.1"
 CONTRACT_VERSION = "hapa-protocol-node-v1"
-PROTOCOL_STANDARD_PATH = Path("/Users/calderwong/Desktop/hapa/docs/HAPA_PROTOCOL_STANDARDS.md")
+PROTOCOL_STANDARD_PATH = env_path("HAPA_PROTOCOL_STANDARD_PATH") or hapa_system_path("hapa", "docs", "HAPA_PROTOCOL_STANDARDS.md")
 DESKTOP_LAUNCHER_PATH = Path.home() / "Desktop/Launch Hapa Second Brain.command"
 
-YOUTUBE_DB = Path("/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki/Raw/YouTube/youtube-watch-history-v2.sqlite")
+YOUTUBE_DB = env_path("HAPA_YOUTUBE_WATCH_HISTORY_DB") or hapa_vault_path("wiki", "Hapa_Worldbuilding_Wiki", "Raw", "YouTube", "youtube-watch-history-v2.sqlite")
 PRIME_DB = WORKSPACE / "amazon_prime_inventory.db"
 READING_DB = WORKSPACE / "reading_listening_inventory.db"
-HAPA_WIKI_ROOT = Path("/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki")
+HAPA_WIKI_ROOT = env_path("HAPA_WIKI_ROOT") or hapa_vault_path("wiki", "Hapa_Worldbuilding_Wiki")
 PROVIDER_COST_SURVEY_WIKI = HAPA_WIKI_ROOT / "Operations/Hapa Provider Cost Survey.md"
 PROVIDER_COST_SURVEY_SLUG = "hapa-provider-cost-survey"
 CARD_GENERATION_RATES_LEDGER_WIKI = HAPA_WIKI_ROOT / "Operations/Card Generation Rates Ledger.md"
-CARD_GENERATION_RATES_LEDGER_JSON = Path("/Users/calderwong/Desktop/hapa-dev-proto/data/card-rates/card-generation-rates.json")
+CARD_GENERATION_RATES_LEDGER_JSON = env_path("HAPA_CARD_GENERATION_RATES_LEDGER_JSON") or hapa_system_path("hapa-dev-proto", "data", "card-rates", "card-generation-rates.json")
 CARD_GENERATION_RATES_LEDGER_SLUG = "card-generation-rates-ledger"
 LORA_TRAINING_ROOT = env_path("HAPA_SECOND_BRAIN_LORA_ROOT") or ROOT / "lora_training"
 LORA_TRAINING_PROTOCOL_SLUG = "hapa-lora-training-protocol"
@@ -81,8 +99,8 @@ MEDIA_GENERATION_QUEUE_FLOW_DOC = HAPA_WIKI_ROOT / "Operations/Flow Explainers/H
 HAPA_GENERATED_MEDIA_WIKI_DIR = HAPA_WIKI_ROOT / "Operations/Generated Media"
 HAPA_SONG_REGISTRY = HAPA_WIKI_ROOT / "Raw/Suno Library/hapa_song_registry.json"
 HAPA_MUSIC_INDEX = HAPA_WIKI_ROOT / "Raw/Music/hapa-music-page-index.json"
-HAPA_SONG_LYRICS_MASTER = Path("/Users/calderwong/Desktop/Hapa Song Lyrics/hapa_level_thu_songs_prompts_master_compilation.md")
-HAPA_ARTIFACTS_ROOT = Path("/Users/calderwong/Desktop/hapa-artifacts")
+HAPA_SONG_LYRICS_MASTER = env_path("HAPA_SONG_LYRICS_MASTER") or hapa_vault_path("music", "Hapa Song Lyrics", "hapa_level_thu_songs_prompts_master_compilation.md")
+HAPA_ARTIFACTS_ROOT = env_path("HAPA_ARTIFACTS_ROOT") or hapa_vault_path("artifacts")
 WINDSURF_MARKDOWN_EXPORT_ROOT = HAPA_ARTIFACTS_ROOT / "windsurf-exports"
 WINDSURF_APP_SUPPORT = Path.home() / "Library/Application Support/Windsurf"
 WINDSURF_GLOBAL_STATE_DB = WINDSURF_APP_SUPPORT / "User/globalStorage/state.vscdb"
@@ -99,13 +117,13 @@ CODEX_ASSET_ARCHIVE_ROOT = HAPA_ARTIFACTS_ROOT / "codex-assets"
 HERMES_HOME = Path.home() / ".hermes"
 HERMES_AGENT_ROOT = HERMES_HOME / "hermes-agent"
 HERMES_SKILLS_ROOT = HERMES_HOME / "skills"
-HERMES_DESKTOP_ROOT = Path("/Users/calderwong/Desktop/Hermes")
+HERMES_DESKTOP_ROOT = env_path("HERMES_DESKTOP_ROOT") or hapa_system_path("external", "Hermes")
 HERMES_APP_SUPPORT = Path.home() / "Library/Application Support/hermes-desktop"
 GROK_EXPORT_ROOT = HAPA_ARTIFACTS_ROOT / "grok-exports"
 GROK_CLI_HOME = Path(os.environ.get("GROK_HOME") or Path.home() / ".grok")
 GROK_CLI_SESSIONS_ROOT = GROK_CLI_HOME / "sessions"
-HAPA_DESKTOP_ROOT = Path("/Users/calderwong/Desktop")
-OVERWATCH_KANBAN_ROOT = Path("/Users/calderwong/Documents/Codex/2026-05-27/can-you-generate-me-some-concept/hapa-overwatch-kanban")
+HAPA_DESKTOP_ROOT = hapa_desktop_path()
+OVERWATCH_KANBAN_ROOT = env_path("HAPA_OVERWATCH_KANBAN_ROOT") or hapa_system_path("control-plane", "hapa-overwatch-kanban")
 OVERWATCH_KANBAN_BASE_URL = "http://127.0.0.1:5181/"
 OVERWATCH_KANBAN_PROJECT_ALIAS = {
     "overwatch": "hapa-app-overwatch",
@@ -142,11 +160,11 @@ HAPA_DESKTOP_NODE_SCAN_ROOTS = [
     HAPA_DESKTOP_ROOT / "Project Cymatica_Vision/cymatica",
     HAPA_DESKTOP_ROOT / "pulse-node-proto-dev",
 ]
-YOUTUBE_MUSIC_PLAYLIST_DIR = Path("/Users/calderwong/Desktop/hapa-artifacts/Takeout/YouTube and YouTube Music/playlists")
+YOUTUBE_MUSIC_PLAYLIST_DIR = HAPA_ARTIFACTS_ROOT / "Takeout/YouTube and YouTube Music/playlists"
 SPOTIFY_BOOTLOAD_PATHS = [
-    Path("/Users/calderwong/Desktop/hapa-artifacts/Takeout 2/NotebookLM/Calder Wong_ Strategic Technology Leadership Profi/Sources/bootLoadSpotify.txt.html"),
-    Path("/Users/calderwong/Desktop/hapa-artifacts/Takeout 2/NotebookLM/Protocol Design for Therapeutic and Digital Sovere/Sources/bootLoadSpotify.txt.html"),
-    Path("/Users/calderwong/Desktop/hapa-artifacts/Takeout 2/NotebookLM/Aethel_s Breath_ Function, Rabbit Holes, and Jerem/Sources/bootLoadSpotify.txt.html"),
+    HAPA_ARTIFACTS_ROOT / "Takeout 2/NotebookLM/Calder Wong_ Strategic Technology Leadership Profi/Sources/bootLoadSpotify.txt.html",
+    HAPA_ARTIFACTS_ROOT / "Takeout 2/NotebookLM/Protocol Design for Therapeutic and Digital Sovere/Sources/bootLoadSpotify.txt.html",
+    HAPA_ARTIFACTS_ROOT / "Takeout 2/NotebookLM/Aethel_s Breath_ Function, Rabbit Holes, and Jerem/Sources/bootLoadSpotify.txt.html",
 ]
 HAPA_WIKI_DIRS = [
     "Canon",
@@ -12719,7 +12737,7 @@ def grok_cli_reasoning_text(obj):
 
 def grok_cli_media_paths_from_text(text):
     paths = []
-    for raw in re.findall(r"/Users/calderwong/[^\s`'\"<>]+", text or ""):
+    for raw in re.findall(r"/Users/[^/\s`'\"<>]+/[^\s`'\"<>]+", text or ""):
         cleaned = raw.rstrip(".,);:]}")
         path = Path(cleaned)
         if path.suffix.lower() in GROK_CLI_MEDIA_EXTS and path.exists() and path.is_file():
@@ -20800,7 +20818,7 @@ def hermes_profile_agent_specs(common_profiles, hermes_skill_refs):
                     "launch_refs": [
                         path_profile_ref(launcher, f"{label} launcher", "launcher"),
                         path_profile_ref(Path.home() / ".local/bin/hermes", "Hermes binary", "binary"),
-                        path_profile_ref(Path("/Users/calderwong/Desktop/Launch Hermes Desktop.command"), "Hermes desktop launcher", "launcher"),
+                        path_profile_ref(HERMES_DESKTOP_ROOT / "Launch Hermes Desktop.command", "Hermes desktop launcher", "launcher"),
                     ],
                     "config_refs": [
                         path_profile_ref(HERMES_HOME / "active_profile", "Hermes active profile", "config"),
@@ -20940,7 +20958,7 @@ def agent_harness_specs():
                 "runtime_surfaces": ["CLI", "TUI", "messaging gateway", "desktop app", "cron scheduler", "subagents", "toolsets", "MCP", "terminal backends"],
                 "launch_refs": [
                     path_profile_ref(Path.home() / ".local/bin/hermes", "Hermes binary", "binary"),
-                    path_profile_ref(Path("/Users/calderwong/Desktop/Launch Hermes Desktop.command"), "Hermes desktop launcher", "launcher"),
+                    path_profile_ref(HERMES_DESKTOP_ROOT / "Launch Hermes Desktop.command", "Hermes desktop launcher", "launcher"),
                     path_profile_ref(HERMES_DESKTOP_ROOT, "Hermes desktop repo", "repo"),
                 ],
                 "config_refs": [
@@ -21053,7 +21071,7 @@ def agent_harness_specs():
                     {"label": "GROK_EXPORT_ROOT", "path": str(GROK_EXPORT_ROOT), "ref_type": "history_store"},
                 ],
                 "config_refs": [
-                    {"label": "Hapa AGENTS.md + protocol docs", "path": "/Users/calderwong/Desktop/hapa/AGENTS.md", "ref_type": "protocol"},
+                    {"label": "Hapa AGENTS.md + protocol docs", "path": str(hapa_system_path("hapa", "AGENTS.md")), "ref_type": "protocol"},
                     {"label": "Second Brain orientation (this doc)", "path": str(ROOT / "wiki_articles/hapa-second-brain-orientation.md"), "ref_type": "memory_map"},
                 ],
                 "data_refs": [
@@ -21252,7 +21270,7 @@ def install_hermes_profile_protocol_article(con):
     profile_lines = []
     for definition in HERMES_PROFILE_DEFINITIONS:
         profile_lines.append(
-            f"- **{definition['label']}** (`{definition['role']}`): {definition['summary']} Launcher: `/Users/calderwong/.local/bin/{definition['profile']}`."
+            f"- **{definition['label']}** (`{definition['role']}`): {definition['summary']} Launcher: `{Path.home() / '.local/bin' / definition['profile']}`."
         )
     body_md = f"""# Hermes Profile Protocol: Love, Truth, Conviction
 
@@ -21264,7 +21282,7 @@ Hermes is now modeled in the Second Brain as one base agent plus profile agents 
 
 - Active Hermes profile: `{active_profile}`
 - Base config: `{HERMES_HOME / "config.yaml"}`
-- Profile launchers: `/Users/calderwong/.local/bin/love`, `/Users/calderwong/.local/bin/truth`, `/Users/calderwong/.local/bin/conviction`
+- Profile launchers: `{Path.home() / ".local/bin/love"}`, `{Path.home() / ".local/bin/truth"}`, `{Path.home() / ".local/bin/conviction"}`
 - Shared skill root: `{HERMES_SKILLS_ROOT}`
 - Shared session root: `{HERMES_HOME / "sessions"}`
 

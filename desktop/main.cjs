@@ -8,7 +8,7 @@ const path = require('node:path');
 const packageMeta = require('../package.json');
 
 const DEV_ROOT = path.resolve(__dirname, '..');
-const DEFAULT_SOURCE_ROOT = '/Users/calderwong/Documents/Codex/2026-05-25/can-you-grab-my-1-amazon/hapa_second_brain';
+const DEFAULT_SOURCE_ROOT = path.resolve(__dirname, '..');
 const EXPECTED_APP_VERSION = packageMeta.version;
 const HOST = process.env.HAPA_SECOND_BRAIN_HOST || '127.0.0.1';
 let activePort = Number.parseInt(process.env.HAPA_SECOND_BRAIN_PORT || '8788', 10);

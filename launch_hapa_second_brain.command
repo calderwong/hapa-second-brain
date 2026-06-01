@@ -1,3 +1,7 @@
 #!/bin/zsh
-cd "/Users/calderwong/Documents/Codex/2026-05-25/can-you-grab-my-1-amazon"
-python3 hapa_second_brain/second_brain.py serve --host 127.0.0.1 --port 8788
+set -euo pipefail
+
+SCRIPT_DIR="${0:A:h}"
+APP_DIR="${HAPA_SECOND_BRAIN_ROOT:-$SCRIPT_DIR}"
+cd "$APP_DIR"
+python3 second_brain.py serve --host "${HAPA_SECOND_BRAIN_HOST:-127.0.0.1}" --port "${HAPA_SECOND_BRAIN_PORT:-8788}"
