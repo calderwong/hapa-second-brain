@@ -1,6 +1,6 @@
 # Hapa Protocol Parity
 
-This node follows `/Users/calderwong/Desktop/hapa/docs/HAPA_PROTOCOL_STANDARDS.md` as its app-facing standard.
+This node follows `hapa-local://desktop/hapa/docs/HAPA_PROTOCOL_STANDARDS.md` as its app-facing standard.
 
 ## Minimum Standard Status
 

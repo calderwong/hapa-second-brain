@@ -9,8 +9,8 @@ Second Brain exposes Hapa node and node-capability records that should send the 
 Canonical board UI:
 
 - Overwatch Kanban: `http://127.0.0.1:5181/?project=<project-id>`
-- Board configs: `/Users/calderwong/Documents/Codex/2026-05-27/can-you-generate-me-some-concept/hapa-overwatch-kanban/config/projects`
-- Hapa UI audit: `/Users/calderwong/Desktop/hapa/docs/KANBAN_UI_INGRESS_AUDIT.md`
+- Board configs: `hapa-local://codex/2026-05-27/can-you-generate-me-some-concept/hapa-overwatch-kanban/config/projects`
+- Hapa UI audit: `hapa-local://desktop/hapa/docs/KANBAN_UI_INGRESS_AUDIT.md`
 
 ## Implementation
 
@@ -32,7 +32,7 @@ Unresolved records are mainly source digests, imported document names, folders, 
 ## Refresh And Test
 
 ```bash
-cd /Users/calderwong/Documents/Codex/2026-05-25/can-you-grab-my-1-amazon/hapa_second_brain
+cd hapa-local://codex/2026-05-25/can-you-grab-my-1-amazon/hapa_second_brain
 python3 -m py_compile second_brain.py
 npm run check
 python3 second_brain.py node-capability-skills --limit 500

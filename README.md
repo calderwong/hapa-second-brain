@@ -185,12 +185,12 @@ python3 hapa_second_brain/second_brain.py index-v2
 
 The current build imports:
 
-- YouTube DB: `/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki/Raw/YouTube/youtube-watch-history-v2.sqlite`
+- YouTube DB: `hapa-local://desktop/Hapa_Worldbuilding_Wiki/Raw/YouTube/youtube-watch-history-v2.sqlite`
 - Reading/listening DB: `reading_listening_inventory.db`
 - Prime Video DB: `amazon_prime_inventory.db`
-- Hapa song registry: `/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki/Raw/Suno Library/hapa_song_registry.json`
-- Hapa music index: `/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki/Raw/Music/hapa-music-page-index.json`
-- YouTube Music playlist export: `/Users/calderwong/Desktop/hapa-artifacts/Takeout/YouTube and YouTube Music/playlists`
+- Hapa song registry: `hapa-local://desktop/Hapa_Worldbuilding_Wiki/Raw/Suno Library/hapa_song_registry.json`
+- Hapa music index: `hapa-local://desktop/Hapa_Worldbuilding_Wiki/Raw/Music/hapa-music-page-index.json`
+- YouTube Music playlist export: `hapa-local://desktop/hapa-artifacts/Takeout/YouTube and YouTube Music/playlists`
 - Spotify taste artifact: local `bootLoadSpotify.txt.html` NotebookLM exports. A raw Spotify track-row export was not present in the scanned workspace.
 
 ## Agent Model

@@ -4,12 +4,12 @@ This node mines exported AI conversations into raw source rows, paired Hapa turn
 
 ## Source Paths
 
-- Codex Desktop rollouts: `/Users/calderwong/.codex/sessions/**/rollout-*.jsonl`
-- Codex session index: `/Users/calderwong/.codex/session_index.jsonl`
-- Codex state DB: `/Users/calderwong/.codex/state_5.sqlite`
-- Grok DOM captures: `/Users/calderwong/Desktop/hapa-artifacts/grok-exports/grok-*.json`
-- Grok CLI sessions: `/Users/calderwong/.grok/sessions/**/chat_history.jsonl`
-- Grok CLI event timestamps: `/Users/calderwong/.grok/sessions/**/events.jsonl`
+- Codex Desktop rollouts: `hapa-local://home/.codex/sessions/**/rollout-*.jsonl`
+- Codex session index: `hapa-local://home/.codex/session_index.jsonl`
+- Codex state DB: `hapa-local://home/.codex/state_5.sqlite`
+- Grok DOM captures: `hapa-local://desktop/hapa-artifacts/grok-exports/grok-*.json`
+- Grok CLI sessions: `hapa-local://home/.grok/sessions/**/chat_history.jsonl`
+- Grok CLI event timestamps: `hapa-local://home/.grok/sessions/**/events.jsonl`
 
 `listen-sync` is intentionally lightweight and does not deep-import live AI chat histories. Run explicit turn-mining commands when new sessions or captures should become Hapa Turn Cards.
 
@@ -28,7 +28,7 @@ python3 second_brain.py turn-profile --limit 5
 
 ## May 29, 2026 Review
 
-On May 30, 2026, the environment review found six Codex rollout files under `/Users/calderwong/.codex/sessions/2026/05/29` that were not yet represented as `codex_rollout_jsonl` sources. Two May 28 rollout files had also changed on May 29 and were refreshed.
+On May 30, 2026, the environment review found six Codex rollout files under `hapa-local://home/.codex/sessions/2026/05/29` that were not yet represented as `codex_rollout_jsonl` sources. Two May 28 rollout files had also changed on May 29 and were refreshed.
 
 Targeted import result:
 

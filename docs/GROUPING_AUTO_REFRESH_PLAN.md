@@ -109,7 +109,7 @@ The conversion work is tracked on the `hapa-app-hapa-second-brain` Overwatch Kan
 Board path:
 
 ```text
-/Users/calderwong/Documents/Codex/2026-05-27/can-you-generate-me-some-concept/hapa-overwatch-kanban
+hapa-local://codex/2026-05-27/can-you-generate-me-some-concept/hapa-overwatch-kanban
 ```
 
 ## First Implementation Slice

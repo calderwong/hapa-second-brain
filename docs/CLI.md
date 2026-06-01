@@ -3,7 +3,7 @@
 Run commands from the project root:
 
 ```bash
-cd /Users/calderwong/Documents/Codex/2026-05-25/can-you-grab-my-1-amazon/hapa_second_brain
+cd hapa-local://codex/2026-05-25/can-you-grab-my-1-amazon/hapa_second_brain
 ```
 
 ## Protocol Commands
