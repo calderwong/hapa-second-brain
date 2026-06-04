@@ -248,3 +248,12 @@ python3 hapa_second_brain/second_brain.py agents --query Hermes
 ```
 
 Agents should name which profile they are invoking, why they are invoking it, what objective it should sharpen, and what downstream Hapa node/card/wiki/result changed because of it.
+
+## Related Hapa nodes
+
+- [Hapa Worldbuilding Wiki](https://github.com/calderwong/hapa-worldbuilding-wiki) — Canon destination and source graph for promoted knowledge, pages, cards, and provenance.
+- [Hapa Lance Node](https://github.com/calderwong/hapa-lance-node) — Index/projection layer for chunks, embeddings, and multimodal source records.
+- [Hapa Lore Node](https://github.com/calderwong/hapa-lore-node) — Chronicle/search node for turning learned context into searchable operator memory.
+- [Hapa Overwatch Kanban](https://github.com/calderwong/hapa-overwatch-kanban) — Board engine receiving Second Brain node/capability ingress links.
+- [Hermes](https://github.com/calderwong/hermes) — Agent desktop that can use Second Brain context and profiles.
+- [Overwatch](https://github.com/calderwong/overwatch) — Operations spine for custody, sync status, and source-boundary review.
