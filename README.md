@@ -271,3 +271,13 @@ Agents should name which profile they are invoking, why they are invoking it, wh
 - [Hapa Overwatch Kanban](https://github.com/calderwong/hapa-overwatch-kanban) — Board engine receiving Second Brain node/capability ingress links.
 - [Hermes](https://github.com/calderwong/hermes) — Agent desktop that can use Second Brain context and profiles.
 - [Overwatch](https://github.com/calderwong/overwatch) — Operations spine for custody, sync status, and source-boundary review.
+
+<!-- HAPA_NODE_ATLAS_DEMO:START -->
+## See It In Action
+
+<a href="https://calderwong.github.io/hapa-node-atlas/">
+  <img src="https://calderwong.github.io/hapa-node-atlas/assets/atalas-hero-loop-poster.jpg" alt="Hapa Node Atlas live demo" width="360">
+</a>
+
+[Open the Hapa Node Atlas demo](https://calderwong.github.io/hapa-node-atlas/)
+<!-- HAPA_NODE_ATLAS_DEMO:END -->
