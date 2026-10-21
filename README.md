@@ -16,6 +16,17 @@ Hapa nodes power AI agents and avatar-agents that build new nodes and enhance ex
 
 Humans and AIs use Hapa Cards to discuss, ideate, prototype, and deploy increasingly complex workflows through a playable, card-collecting mechanic. Collaboration history, skills, work artifacts, and canonical decisions are stored in [hapa-second-brain](https://github.com/calderwong/hapa-second-brain), enriched into [Hapa Worldbuilding Wiki](https://github.com/calderwong/hapa-worldbuilding-wiki) entries, and converted back into cards. Avatar-agents can also be combined or specialized into purpose-built identities with their own storage, lore, canon, card decks, skills, and protocols.
 
+## Checkout status and limits
+
+This is a retained prototype source checkout of Second Brain. Its feature lists,
+May 2026 counts and port examples describe the recorded implementation and
+historical passes, not today's private corpus, service availability or a newer
+owner's security contract. Preserve source data and native ownership; do not
+rebuild or import merely to make an old checkout look populated.
+
+Use the [documentation index](docs/INDEX.md) for this checkout's interfaces,
+data boundary, command-root guidance and parity caveats.
+
 ## What It Built
 
 - `hapa_second_brain.db`: unified SQLite store.
