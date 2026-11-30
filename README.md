@@ -51,6 +51,23 @@ data boundary, command-root guidance and parity caveats.
 - `agent_notes`, `agent_runs`, and `embeddings`: extension points for later agents to improve the system.
 - `agent_context_items`, `knowledge_provenance`, `topic_overview`, `search_ready_items`, and `claim_overview`: agent-friendly SQL views.
 
+## Prerequisites and local setup
+
+Use Python 3 with SQLite support for the CLI and loopback service. The
+[`package.json`](package.json) dependencies are for the optional Electron
+shell. Reading the source guides requires neither environment.
+
+Before running an owner command, resolve the existing configured database and
+article roots using the [data boundary](docs/DATA_BOUNDARY.md). Public source
+clones omit the private corpus. Starting the server or running a legacy CLI
+command may initialize an empty database if the intended file is missing.
+Confirm the owner and existing path before startup, import or rebuild.
+
+The Python entry point in this checkout is [`second_brain.py`](second_brain.py).
+Commands below using the `hapa_second_brain/` prefix assume execution from the
+parent of a checkout with that directory name. From this repository root,
+omit that prefix.
+
 ## Run The App
 
 ```bash
