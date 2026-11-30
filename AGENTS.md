@@ -52,3 +52,10 @@ npm start
 - Smoke output uses `ok`, `run_id`, `steps_results[]`, `tasks[]`, `downloads[]`, `duration_seconds`, `error`, and `provenance`.
 - Human UI and agent API/CLI surfaces should remain equivalent for core retrieval, provenance, node capability, sync, media queue, and LoRA workflows.
 - Important new flows should refresh the wiki/Second Brain protocol articles and record lineage through agent notes, sharpening feedback, or timeline events.
+
+## Source onboarding and publication
+
+- Identify the canonical source checkout before registering or publishing a project. Record the exact source reference, owner and verification scope. A GitHub mirror, an indexed article and a native source registration are separate evidence.
+- Keep local runtime and corpus custody with the owner. Publish reviewed source, documentation and approved fixtures only. Exclude private payloads, generated search projections, database sidecars and credentials.
+- Use the registration or indexing interface documented by the owning installation. When it provides a dry run, review the proposed writes and verify the exact source after applying them. Use a scoped operation for a project or document change. A corpus refresh has separate scope.
+- Treat this public checkout as the source and documentation it actually contains. Check a feature’s presence and verification evidence before citing a local owner capability as available here.
