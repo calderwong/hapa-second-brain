@@ -309,3 +309,7 @@ Agents should name which profile they are invoking, why they are invoking it, wh
 
 [Open the Hapa Node Atlas demo](https://calderwong.github.io/hapa-node-atlas/)
 <!-- HAPA_NODE_ATLAS_DEMO:END -->
+
+## Source identity
+
+This repository is a separate source edition. The native checkout uses [hapa-second-brain-node](https://github.com/calderwong/hapa-second-brain-node) as its GitHub source destination. Both editions use the same `hapa-second-brain` project ID. Keep one native registration for that owner. Inspect the exact revision before using a tool from another edition. Private memory, databases and credentials remain in local custody.
