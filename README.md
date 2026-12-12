@@ -1,5 +1,7 @@
 # Hapa Second Brain
 
+[Interface coverage and verification](docs/FEATURE_PARITY.md)
+
 Local-first knowledge database and operator UI for YouTube history/transcripts, reading/listening history, and Prime Video watch history.
 
 ## Hapa Ecosystem Context
